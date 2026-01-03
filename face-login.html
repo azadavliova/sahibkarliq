@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sima ilə Daxil Ol</title>
+    <link rel="stylesheet" href="face-login-style.css">
+</head>
+<body>
+    <div class="face-login-container">
+        <!-- Header -->
+        <div class="face-header">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <h1>Sima ilə Daxil Ol</h1>
+            <div class="spacer"></div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="instructions">
+            <div class="instruction-icon">👤</div>
+            <h2>Zəhmət olmasa kameraya baxın</h2>
+            <p>Simanız tanınır...</p>
+        </div>
+
+        <!-- Camera Area -->
+        <div class="camera-container">
+            <video id="faceVideo" autoplay playsinline></video>
+            <div class="face-frame-overlay">
+                <div class="face-oval">
+                    <div class="scanning-line"></div>
+                </div>
+            </div>
+            <div class="status-indicator" id="statusIndicator">
+                <div class="status-dot"></div>
+                <span>Sima axtarılır...</span>
+            </div>
+        </div>
+
+        <!-- Fallback Option -->
+        <div class="fallback-section">
+            <p class="fallback-text">Sima tanınmır?</p>
+            <button class="fallback-btn" onclick="useCode()">
+                🔢 Kodla daxil ol
+            </button>
+        </div>
+
+        <!-- Info -->
+        <div class="info-box">
+            <p>💡 <strong>Məsləhət:</strong> Yaxşı işıqlandırılmış yerdə durun və kameranı üzünüzə tutun</p>
+        </div>
+    </div>
+
+    <script src="face-login-script.js"></script>
+</body>
+</html>

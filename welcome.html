@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptek Axtarış</title>
+    <link rel="stylesheet" href="welcome-style.css">
+</head>
+<body>
+    <div class="welcome-container">
+        <!-- App Logo -->
+        <div class="app-branding">
+            <div class="app-logo">
+                <div class="logo-icon">💊</div>
+            </div>
+            <h1>Aptek Axtarış</h1>
+            <p class="tagline">Dərman axtarış və aptek tapma tətbiqi</p>
+        </div>
+
+        <!-- Main Options -->
+        <div class="welcome-options">
+            <!-- Face Recognition for Elderly -->
+            <button class="welcome-btn primary" onclick="goToFaceLogin()">
+                <div class="btn-icon">👤📸</div>
+                <div class="btn-content">
+                    <h2>Sima ilə daxil ol</h2>
+                    <p class="recommended">⭐ Yaşlı vətəndaşlar üçün tövsiyə olunur</p>
+                    <p class="description">Sadə giriş. Sima tanıma ilə hesabınıza daxil olun və dövlət tərəfindən ayrılmış dərmanlarınızı idarə edin.</p>
+                </div>
+            </button>
+
+            <!-- Continue (Regular Login) -->
+            <button class="welcome-btn secondary" onclick="goToLogin()">
+                <div class="btn-icon">→</div>
+                <div class="btn-content">
+                    <h2>Davam et</h2>
+                    <p class="description">Daxil ol və ya qeydiyyatdan keç</p>
+                </div>
+            </button>
+        </div>
+
+        <!-- Footer Info -->
+        <div class="welcome-footer">
+            <p>🏥 150+ aptek şəbəkəsi • 📦 5,000+ dərman • ⚡ Real-time stok</p>
+        </div>
+    </div>
+
+    <script>
+        function goToFaceLogin() {
+            window.location.href = 'face-login.html';
+        }
+
+        function goToLogin() {
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

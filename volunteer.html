@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Könüllü Çatdırılma - Aptek Axtarış</title>
+    <link rel="stylesheet" href="volunteer-style.css">
+</head>
+<body>
+    <div class="volunteer-app">
+        <!-- Header -->
+        <header class="volunteer-header">
+            <button class="back-btn" onclick="goBack()">←</button>
+            <h1>🤝 Könüllü Çatdırılma</h1>
+            <button class="info-btn" onclick="showInfo()">ℹ️</button>
+        </header>
+
+        <!-- Tabs -->
+        <div class="volunteer-tabs">
+            <button class="tab-btn active" onclick="showVolunteerTab('request')">
+                📋 Sorğular
+            </button>
+            <button class="tab-btn" onclick="showVolunteerTab('myhelp')">
+                ❤️ Mənim köməyim
+            </button>
+            <button class="tab-btn" onclick="showVolunteerTab('become')">
+                ⭐ Könüllü ol
+            </button>
+        </div>
+
+        <!-- Request Tab -->
+        <div id="requestTab" class="tab-content active">
+            <div class="help-banner">
+                <div class="banner-icon">👵👴</div>
+                <div class="banner-text">
+                    <h3>Yaşlılara kömək edin</h3>
+                    <p>Dövlət dərmanlarını götürə bilməyən yaşlılara pulsuz çatdırın</p>
+                </div>
+            </div>
+
+            <!-- Active Requests -->
+            <div class="section-header">
+                <h2>Aktiv sorğular</h2>
+                <span class="badge">12 sorğu</span>
+            </div>
+
+            <div class="request-list">
+                <div class="request-card urgent" onclick="showRequestDetail(1)">
+                    <div class="request-badge urgent-badge">🔴 Təcili</div>
+                    <div class="request-info">
+                        <h3>Əli Məmmədov, 78 yaş</h3>
+                        <p class="request-medicine">💊 Ürək dərmanı (Dövlət resepti)</p>
+                        <div class="request-meta">
+                            <span>📍 0.5 km uzaqlıqda</span>
+                            <span>🕐 2 saat əvvəl</span>
+                        </div>
+                    </div>
+                    <button class="help-btn" onclick="event.stopPropagation(); acceptRequest(1)">
+                        Kömək et
+                    </button>
+                </div>
+
+                <div class="request-card" onclick="showRequestDetail(2)">
+                    <div class="request-badge">🟡 Orta</div>
+                    <div class="request-info">
+                        <h3>Fatma Həsənova, 82 yaş</h3>
+                        <p class="request-medicine">💊 Şəkər dərmanı (Dövlət resepti)</p>
+                        <div class="request-meta">
+                            <span>📍 1.2 km uzaqlıqda</span>
+                            <span>🕐 5 saat əvvəl</span>
+                        </div>
+                    </div>
+                    <button class="help-btn" onclick="event.stopPropagation(); acceptRequest(2)">
+                        Kömək et
+                    </button>
+                </div>
+
+                <div class="request-card" onclick="showRequestDetail(3)">
+                    <div class="request-badge">🟢 Normal</div>
+                    <div class="request-info">
+                        <h3>Həsən Əliyev, 75 yaş</h3>
+                        <p class="request-medicine">💊 Təzyiq dərmanı (Dövlət resepti)</p>
+                        <div class="request-meta">
+                            <span>📍 2.1 km uzaqlıqda</span>
+                            <span>🕐 1 gün əvvəl</span>
+                        </div>
+                    </div>
+                    <button class="help-btn" onclick="event.stopPropagation(); acceptRequest(3)">
+                        Kömək et
+                    </button>
+                </div>
+            </div>
+
+            <!-- Create Request Button (for elderly) -->
+            <button class="create-request-btn" onclick="createRequest()">
+                ➕ Yeni sorğu yarat
+            </button>
+        </div>
+
+        <!-- My Help Tab -->
+        <div id="myhelpTab" class="tab-content">
+            <div class="empty-state">
+                <div class="empty-icon">❤️</div>
+                <h3>Hələ kömək etməmisiniz</h3>
+                <p>Yaşlılara kömək etmək üçün "Sorğular" bölməsinə keçin</p>
+            </div>
+
+            <!-- Example of completed help -->
+            <div class="help-history" style="display: none;">
+                <div class="history-card completed">
+                    <div class="history-icon">✅</div>
+                    <div class="history-info">
+                        <h3>Əli Məmmədov</h3>
+                        <p>Ürək dərmanı çatdırıldı</p>
+                        <span class="history-date">15 Noyabr 2025</span>
+                    </div>
+                    <div class="history-points">+50 xal</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Become Volunteer Tab -->
+        <div id="becomeTab" class="tab-content">
+            <div class="volunteer-info">
+                <div class="info-card">
+                    <div class="info-icon">🎯</div>
+                    <h3>Könüllü olmaq nə deməkdir?</h3>
+                    <p>Yaşlı və hərəkət qabiliyyəti məhdud insanlara dövlət dərmanlarını pulsuz çatdırırsınız</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">⏰</div>
+                    <h3>Nə qədər vaxt tələb edir?</h3>
+                    <p>Orta hesabla 30-45 dəqiqə. Siz özünüz seçirsiniz hansı sorğuya cavab verəcəyinizi</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🏆</div>
+                    <h3>Nə qazanırsınız?</h3>
+                    <ul>
+                        <li>✅ Sosial məsuliyyət</li>
+                        <li>✅ Xal sistemi (endirimlər)</li>
+                        <li>✅ Könüllü sertifikatı</li>
+                        <li>✅ İcma dəstəyi</li>
+                    </ul>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-number">1,250+</div>
+                        <div class="stat-label">Aktiv könüllü</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">8,500+</div>
+                        <div class="stat-label">Çatdırılma</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Məmnuniyyət</div>
+                    </div>
+                </div>
+
+                <button class="register-volunteer-btn" onclick="registerVolunteer()">
+                    ⭐ Könüllü qeydiyyatı
+                </button>
+            </div>
+        </div>
+
+        <!-- Request Detail Modal -->
+        <div id="requestModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <button class="modal-close" onclick="closeModal()">✕</button>
+                
+                <div class="modal-header">
+                    <div class="patient-avatar">👴</div>
+                    <h2 id="patientName">Əli Məmmədov</h2>
+                    <p id="patientAge">78 yaş</p>
+                </div>
+
+                <div class="modal-body">
+                    <div class="detail-section">
+                        <h3>💊 Dərman məlumatı</h3>
+                        <p id="medicineInfo">Ürək dərmanı - Dövlət resepti</p>
+                        <span class="prescription-badge">📄 Resept təsdiqlənib</span>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>📍 Ünvan</h3>
+                        <p id="patientAddress">Nizami küç. 45, mənzil 12</p>
+                        <button class="map-btn" onclick="openMap()">🗺️ Xəritədə aç</button>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>📞 Əlaqə</h3>
+                        <p id="patientPhone">+994 50 123 45 67</p>
+                        <button class="call-btn" onclick="callPatient()">📞 Zəng et</button>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>ℹ️ Əlavə məlumat</h3>
+                        <p id="additionalInfo">Giriş qapısı sağ tərəfdədir. Zəng çalmaq lazımdır.</p>
+                    </div>
+
+                    <div class="urgency-info urgent">
+                        <strong>⚠️ Təcili:</strong> Dərman bu gün götürülməlidir
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn-primary" onclick="confirmHelp()">
+                        ✅ Kömək edəcəyəm
+                    </button>
+                    <button class="btn-secondary" onclick="closeModal()">
+                        ❌ Ləğv et
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="volunteer-script.js"></script>
+</body>
+</html>

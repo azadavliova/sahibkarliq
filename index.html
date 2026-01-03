@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptek Axtarış</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <div class="location-badge">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="white">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                    <span>Bakı, Azərbaycan</span>
+                </div>
+                <button class="cart-icon" onclick="showCart()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                        <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                    </svg>
+                    <span class="cart-badge">0</span>
+                </button>
+            </div>
+            <h1>Sağlamlığınız üçün<br>ən yaxşı dərmanlar</h1>
+        </header>
+
+        <!-- Search Mode Toggle -->
+        <div class="search-mode">
+            <button class="mode-btn active" onclick="setSearchMode('medicine')">Dərman adı</button>
+            <button class="mode-btn" onclick="setSearchMode('symptom')">Simptom</button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="#999">
+                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+            </svg>
+            <input 
+                type="text" 
+                id="searchInput" 
+                class="search-input" 
+                placeholder="Dərman, simptom və ya kateqoriya axtar..."
+                onkeypress="handleEnter(event)"
+            >
+            <button class="voice-btn" onclick="voiceSearch()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#00D4FF">
+                    <path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="quick-stats">
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-info">
+                    <div class="stat-value">5,000+</div>
+                    <div class="stat-label">Dərman növü</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏥</div>
+                <div class="stat-info">
+                    <div class="stat-value">150+</div>
+                    <div class="stat-label">Aptek şəbəkəsi</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚡</div>
+                <div class="stat-info">
+                    <div class="stat-value">Real-time</div>
+                    <div class="stat-label">Stok məlumatı</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Social Help Banner -->
+        <div class="social-help-banner" onclick="window.location.href='volunteer.html'">
+            <div class="social-icon">🤝</div>
+            <div class="social-text">
+                <h3>Yaşlılara kömək edin</h3>
+                <p>Dövlət dərmanlarını çatdıra bilməyənlərə könüllü kömək</p>
+            </div>
+            <div class="social-arrow">→</div>
+        </div>
+
+        <!-- Categories -->
+        <div class="section-header">
+            <h2>🏷️ Kateqoriyalar</h2>
+            <button class="view-all-btn" onclick="viewAllCategories()">Hamısı</button>
+        </div>
+        <div class="categories">
+            <div class="category-card" style="background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%);" onclick="filterByCategory('fitness')">
+                <div class="category-icon">💪</div>
+                <div class="category-name">Fitness</div>
+            </div>
+            <div class="category-card" style="background: linear-gradient(135deg, #D1FAE5 0%, #A7F3D0 100%);" onclick="filterByCategory('personal')">
+                <div class="category-icon">🧴</div>
+                <div class="category-name">Şəxsi qayğı</div>
+            </div>
+            <div class="category-card" style="background: linear-gradient(135deg, #FECACA 0%, #FCA5A5 100%);" onclick="filterByCategory('family')">
+                <div class="category-icon">👨‍👩‍👧</div>
+                <div class="category-name">Ailə qayğısı</div>
+            </div>
+            <div class="category-card" style="background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);" onclick="filterByCategory('lifestyle')">
+                <div class="category-icon">🎯</div>
+                <div class="category-name">Həyat tərzi</div>
+            </div>
+        </div>
+
+        <!-- Popular Medicines -->
+        <div class="section-header">
+            <h2>💊 Populyar dərmanlar</h2>
+            <button class="view-all-btn" onclick="viewAllRecommended()">Hamısı</button>
+        </div>
+        <div id="resultsSection" class="results-section">
+            <div class="medicine-list">
+                <div class="medicine-list-item" onclick="showMedicineDetail(1)">
+                    <div class="medicine-list-icon">💊</div>
+                    <div class="medicine-list-info">
+                        <h3>Aspirin 500mg</h3>
+                        <p class="medicine-list-manufacturer">Bayer</p>
+                        <div class="medicine-list-stock">
+                            <span class="stock-badge available">✅ 12 aptekdə</span>
+                            <span class="price-badge">3.50 - 5.20 ₼</span>
+                        </div>
+                    </div>
+                    <div class="medicine-list-arrow">›</div>
+                </div>
+                <div class="medicine-list-item" onclick="showMedicineDetail(2)">
+                    <div class="medicine-list-icon">💊</div>
+                    <div class="medicine-list-info">
+                        <h3>Paracetamol 500mg</h3>
+                        <p class="medicine-list-manufacturer">GSK</p>
+                        <div class="medicine-list-stock">
+                            <span class="stock-badge available">✅ 18 aptekdə</span>
+                            <span class="price-badge">2.80 - 4.50 ₼</span>
+                        </div>
+                    </div>
+                    <div class="medicine-list-arrow">›</div>
+                </div>
+                <div class="medicine-list-item" onclick="showMedicineDetail(3)">
+                    <div class="medicine-list-icon">💊</div>
+                    <div class="medicine-list-info">
+                        <h3>Ibuprofen 400mg</h3>
+                        <p class="medicine-list-manufacturer">Pfizer</p>
+                        <div class="medicine-list-stock">
+                            <span class="stock-badge available">✅ 8 aptekdə</span>
+                            <span class="price-badge">4.20 - 6.80 ₼</span>
+                        </div>
+                    </div>
+                    <div class="medicine-list-arrow">›</div>
+                </div>
+                <div class="medicine-list-item" onclick="showMedicineDetail(4)">
+                    <div class="medicine-list-icon">💊</div>
+                    <div class="medicine-list-info">
+                        <h3>Vitamin C 1000mg</h3>
+                        <p class="medicine-list-manufacturer">Solgar</p>
+                        <div class="medicine-list-stock">
+                            <span class="stock-badge available">✅ 5 aptekdə</span>
+                            <span class="price-badge">12.50 - 18.90 ₼</span>
+                        </div>
+                    </div>
+                    <div class="medicine-list-arrow">›</div>
+                </div>
+                <div class="medicine-list-item" onclick="showMedicineDetail(5)">
+                    <div class="medicine-list-icon">💊</div>
+                    <div class="medicine-list-info">
+                        <h3>Nurofen 200mg</h3>
+                        <p class="medicine-list-manufacturer">Reckitt Benckiser</p>
+                        <div class="medicine-list-stock">
+                            <span class="stock-badge unavailable">❌ Stokda yoxdur</span>
+                            <span class="price-badge">8.50 - 12.30 ₼</span>
+                        </div>
+                    </div>
+                    <div class="medicine-list-arrow">›</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scan Tab -->
+        <div id="scanTab" class="tab-content" style="display: none;">
+            <div class="scan-container">
+                <h2>📷 Barkod Skan</h2>
+                <div class="scan-area">
+                    <div class="scan-frame">
+                        <div class="corner tl"></div>
+                        <div class="corner tr"></div>
+                        <div class="corner bl"></div>
+                        <div class="corner br"></div>
+                        <p>Dərman qutusunun barkodunu<br>kameraya tutun</p>
+                    </div>
+                </div>
+                <input type="text" id="barcodeInput" placeholder="və ya barkod nömrəsini daxil edin" class="barcode-input">
+                <button class="primary-btn" onclick="searchByBarcode()">Axtar</button>
+                <button class="secondary-btn" onclick="showTab('home')">Geri</button>
+            </div>
+        </div>
+
+        <!-- Map Tab -->
+        <div id="mapTab" class="tab-content" style="display: none;">
+            <div class="map-container">
+                <h2>🗺️ Yaxınlıqdakı Apteklər</h2>
+                <div class="map-placeholder">
+                    <p>📍 Xəritə yüklənir...</p>
+                </div>
+                <div class="pharmacy-list">
+                    <div class="pharmacy-card">
+                        <h3>36.6 Aptek</h3>
+                        <p>📍 Nizami küç. 203</p>
+                        <p>📞 +994 12 555 55 55</p>
+                        <p>🕐 Açıqdır • 09:00-21:00</p>
+                        <p class="distance">📏 0.8 km uzaqlıqda</p>
+                        <button class="primary-btn">Yol göstər</button>
+                    </div>
+                    <div class="pharmacy-card">
+                        <h3>Təbib Aptek</h3>
+                        <p>📍 28 May küç. 15</p>
+                        <p>📞 +994 12 444 44 44</p>
+                        <p>🕐 Açıqdır • 24 saat</p>
+                        <p class="distance">📏 1.2 km uzaqlıqda</p>
+                        <button class="primary-btn">Yol göstər</button>
+                    </div>
+                    <div class="pharmacy-card">
+                        <h3>Sağlamlıq Aptek</h3>
+                        <p>📍 Azadlıq prospekti 89</p>
+                        <p>📞 +994 12 333 33 33</p>
+                        <p>🕐 Bağlıdır • 08:00-20:00</p>
+                        <p class="distance">📏 1.5 km uzaqlıqda</p>
+                        <button class="secondary-btn">Yol göstər</button>
+                    </div>
+                </div>
+                <button class="secondary-btn" onclick="showTab('home')">Geri</button>
+            </div>
+        </div>
+
+        <!-- AI Tab -->
+        <div id="aiTab" class="tab-content" style="display: none;">
+            <div class="ai-container">
+                <div class="ai-header">
+                    <div class="ai-avatar">🤖</div>
+                    <h2>AI Köməkçi</h2>
+                    <p>Sualınızı yazın, sizə kömək edim</p>
+                </div>
+                
+                <div class="ai-suggestions">
+                    <button class="suggestion-btn" onclick="askAI('Baş ağrısı üçün nə dərman tövsiyə edirsiniz?')">
+                        💊 Baş ağrısı üçün dərman
+                    </button>
+                    <button class="suggestion-btn" onclick="askAI('Soyuqdəymə əlamətlərim var, nə etməliyəm?')">
+                        🤧 Soyuqdəymə müalicəsi
+                    </button>
+                    <button class="suggestion-btn" onclick="askAI('Aspirin və Paracetamol fərqi nədir?')">
+                        🔍 Dərman müqayisəsi
+                    </button>
+                    <button class="suggestion-btn" onclick="askAI('Vitamin C nə vaxt içməliyəm?')">
+                        ⏰ Dərman qəbul vaxtı
+                    </button>
+                </div>
+
+                <div id="aiChat" class="ai-chat">
+                    <div class="ai-message bot">
+                        <div class="message-avatar">🤖</div>
+                        <div class="message-content">
+                            Salam! Mən sizin AI köməkçinizəm. Dərmanlar, simptomlar və sağlamlıq haqqında suallarınızı cavablandıra bilərəm. Necə kömək edə bilərəm?
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ai-input-container">
+                    <input 
+                        type="text" 
+                        id="aiInput" 
+                        class="ai-input" 
+                        placeholder="Sualınızı yazın..."
+                        onkeypress="handleAIEnter(event)"
+                    >
+                    <button class="ai-send-btn" onclick="sendAIMessage()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="white">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Tab -->
+        <div id="profileTab" class="tab-content" style="display: none;"></div>
+            <div class="profile-container">
+                <div class="profile-header">
+                    <div class="avatar">👤</div>
+                    <h2>İstifadəçi</h2>
+                    <p>user@example.com</p>
+                </div>
+                <div class="menu-list">
+                    <div class="menu-item">📑 Saxlanılan dərmanlar</div>
+                    <div class="menu-item">🕐 Axtarış tarixçəsi</div>
+                    <div class="menu-item">🔔 Bildirişlər</div>
+                    <div class="menu-item">⚙️ Parametrlər</div>
+                    <div class="menu-item">❓ Kömək</div>
+                    <div class="menu-item">ℹ️ Haqqında</div>
+                </div>
+                <button class="logout-btn" onclick="logout()">🚪 Çıxış</button>
+                <p class="version">Versiya 1.0.0</p>
+                <button class="secondary-btn" onclick="showTab('home')">Geri</button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" onclick="showTab('home')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                </svg>
+                <span>Ana Səhifə</span>
+            </button>
+            <button class="nav-btn" onclick="showTab('scan')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9.5 6.5v3h-3v-3h3M11 5H5v6h6V5zm-1.5 9.5v3h-3v-3h3M11 13H5v6h6v-6zm6.5-6.5v3h-3v-3h3M19 5h-6v6h6V5zm-6 8h1.5v1.5H13V13zm1.5 1.5H16V16h-1.5v-1.5zM16 13h1.5v1.5H16V13zm-3 3h1.5v1.5H13V16zm1.5 1.5H16V19h-1.5v-1.5zM16 16h1.5v1.5H16V16zm1.5-1.5H19V16h-1.5v-1.5zm0 3H19V19h-1.5v-1.5zM22 7h-2V4h-3V2h5v5zm0 15v-5h-2v3h-3v2h5zM2 22h5v-2H4v-3H2v5zM2 2v5h2V4h3V2H2z"/>
+                </svg>
+                <span>Skan</span>
+            </button>
+            <button class="nav-btn ai-btn" onclick="showTab('ai')">
+                <div class="ai-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-10-5zm0 18c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6zm0-10c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/>
+                    </svg>
+                </div>
+                <span>AI Köməkçi</span>
+            </button>
+            <button class="nav-btn" onclick="showTab('map')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                <span>Xəritə</span>
+            </button>
+            <button class="nav-btn" onclick="showTab('profile')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+                <span>Profil</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

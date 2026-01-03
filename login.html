@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş - Aptek Axtarış</title>
+    <link rel="stylesheet" href="login-style.css">
+</head>
+<body>
+    <div class="login-container">
+        <!-- Logo & Welcome -->
+        <div class="login-header">
+            <div class="app-logo">
+                <div class="logo-icon">💊</div>
+            </div>
+            <h1>Xoş gəlmisiniz</h1>
+            <p>Dərman axtarışına başlamaq üçün daxil olun</p>
+        </div>
+
+        <!-- Login Options -->
+        <div class="login-options">
+            <!-- Face Recognition -->
+            <button class="login-option-card primary" onclick="showFaceRecognition()">
+                <div class="option-icon">📷</div>
+                <h3>Üz tanıma</h3>
+                <p>Sürətli və təhlükəsiz giriş</p>
+            </button>
+
+            <!-- Google Login -->
+            <button class="login-option-card" onclick="loginWithGoogle()">
+                <div class="option-icon google">G</div>
+                <h3>Google ilə daxil ol</h3>
+                <p>Google hesabınızla giriş</p>
+            </button>
+
+            <!-- Register -->
+            <button class="login-option-card" onclick="showRegister()">
+                <div class="option-icon">📝</div>
+                <h3>Qeydiyyatdan keç</h3>
+                <p>Yeni hesab yarat</p>
+            </button>
+        </div>
+
+        <!-- Already have account -->
+        <div class="login-footer-link">
+            <p>Hesabınız var? <a href="#" onclick="showPhoneLogin()">Telefon ilə daxil ol</a></p>
+        </div>
+
+        <!-- Location Permission -->
+        <div class="location-permission" id="locationPermission" style="display: none;">
+            <div class="permission-card">
+                <div class="permission-icon">📍</div>
+                <h3>Lokasiya icazəsi</h3>
+                <p>Yaxınlıqdakı aptekləri göstərmək üçün lokasiya icazəsi lazımdır</p>
+                <button class="btn-primary" onclick="requestLocation()">
+                    Lokasiya icazəsi ver
+                </button>
+                <button class="btn-text" onclick="skipLocation()">
+                    İndilik keç
+                </button>
+            </div>
+        </div>
+
+        <!-- Terms -->
+        <div class="login-footer">
+            <p>Daxil olmaqla <a href="#">İstifadə Şərtləri</a> və <a href="#">Məxfilik Siyasəti</a>ni qəbul edirsiniz</p>
+        </div>
+    </div>
+
+    <script src="login-script.js"></script>
+</body>
+</html>

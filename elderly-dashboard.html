@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dövlət Dərmanları</title>
+    <link rel="stylesheet" href="elderly-style.css">
+</head>
+<body>
+    <div class="elderly-app">
+        <!-- Header -->
+        <header class="elderly-header">
+            <div class="user-info">
+                <div class="user-avatar">👤</div>
+                <div>
+                    <h2 id="userName">Yaşlı İstifadəçi</h2>
+                    <p>Dövlət dərmanları</p>
+                </div>
+            </div>
+            <button class="settings-btn" onclick="showSettings()">⚙️</button>
+        </header>
+
+        <!-- Main Actions (Big Buttons) -->
+        <div class="main-actions">
+            <button class="action-card primary" onclick="showGovernmentMedicines()">
+                <div class="action-icon">📋</div>
+                <h3>Dövlət tərəfindən<br>ayrılan dərmanlarım</h3>
+            </button>
+
+            <button class="action-card" onclick="showNearbyPharmacies()">
+                <div class="action-icon">🏥</div>
+                <h3>Ən yaxın<br>aptek</h3>
+            </button>
+
+            <button class="action-card" onclick="scanMedicine()">
+                <div class="action-icon">📷</div>
+                <h3>Dərman axtar<br>(kamera ilə)</h3>
+            </button>
+        </div>
+
+        <!-- Government Medicines Section -->
+        <div id="governmentSection" class="content-section" style="display: none;">
+            <div class="section-header">
+                <button class="back-btn-small" onclick="hideSection()">←</button>
+                <h2>Dövlət Dərmanları</h2>
+            </div>
+
+            <!-- User Verification -->
+            <div class="verification-card">
+                <div class="verification-icon">✅</div>
+                <div>
+                    <strong>Şəxsiyyət təsdiqlənib</strong>
+                    <p>Əli Məmmədov</p>
+                </div>
+            </div>
+
+            <!-- Medicine List -->
+            <div class="medicine-list-elderly">
+                <div class="medicine-card-elderly available">
+                    <div class="medicine-header-elderly">
+                        <div class="medicine-icon-elderly">💊</div>
+                        <div class="medicine-info-elderly">
+                            <h3>Ürək dərmanı</h3>
+                            <p>Resept №: 12345678</p>
+                        </div>
+                    </div>
+                    <div class="medicine-status available">
+                        <span class="status-dot"></span>
+                        Mövcuddur
+                    </div>
+                    <div class="medicine-details">
+                        <p><strong>Harada:</strong> 36.6 Aptek, Nizami küç. 45</p>
+                        <p><strong>Məsafə:</strong> 0.8 km</p>
+                        <p><strong>Son tarix:</strong> 30 Dekabr 2025</p>
+                    </div>
+                    <div class="medicine-actions">
+                        <button class="btn-primary-large" onclick="showQRCode(1)">
+                            📱 QR kod göstər
+                        </button>
+                        <button class="btn-secondary-large" onclick="requestVolunteer(1)">
+                            🤝 Könüllü çağır
+                        </button>
+                    </div>
+                </div>
+
+                <div class="medicine-card-elderly unavailable">
+                    <div class="medicine-header-elderly">
+                        <div class="medicine-icon-elderly">💊</div>
+                        <div class="medicine-info-elderly">
+                            <h3>Şəkər dərmanı</h3>
+                            <p>Resept №: 87654321</p>
+                        </div>
+                    </div>
+                    <div class="medicine-status unavailable">
+                        <span class="status-dot"></span>
+                        Bitib
+                    </div>
+                    <div class="medicine-details">
+                        <p><strong>Status:</strong> Yeni resept lazımdır</p>
+                        <p><strong>Son istifadə:</strong> 15 Noyabr 2025</p>
+                    </div>
+                    <div class="medicine-actions">
+                        <button class="btn-secondary-large" onclick="renewPrescription(2)">
+                            📄 Resepti yenilə
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QR Code Modal -->
+        <div id="qrModal" class="modal-elderly" style="display: none;">
+            <div class="modal-content-elderly">
+                <button class="modal-close" onclick="closeQRModal()">✕</button>
+                <h2>QR Kod</h2>
+                <p>Aptekdə bu kodu göstərin</p>
+                <div class="qr-code">
+                    <div class="qr-placeholder">
+                        <div class="qr-grid">
+                            <div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div>
+                            <div></div><div></div><div></div><div></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="qr-info">
+                    <p><strong>Resept №:</strong> 12345678</p>
+                    <p><strong>Dərman:</strong> Ürək dərmanı</p>
+                    <p><strong>Aptek:</strong> 36.6 Aptek</p>
+                </div>
+                <button class="btn-primary-large" onclick="closeQRModal()">
+                    Bağla
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="elderly-script.js"></script>
+</body>
+</html>

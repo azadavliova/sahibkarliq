@@ -1,0 +1,584 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(180deg, #F0F9FF 0%, #E0F2FE 100%);
+    color: #333;
+}
+
+.volunteer-app {
+    max-width: 480px;
+    margin: 0 auto;
+    background: white;
+    min-height: 100vh;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Header */
+.volunteer-header {
+    background: linear-gradient(135deg, #00D4FF 0%, #0099FF 100%);
+    color: white;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.back-btn, .info-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.back-btn:hover, .info-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.volunteer-header h1 {
+    font-size: 18px;
+    flex: 1;
+    text-align: center;
+}
+
+/* Tabs */
+.volunteer-tabs {
+    display: flex;
+    background: white;
+    border-bottom: 2px solid #F0F0F0;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 15px 10px;
+    background: none;
+    border: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: #999;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-btn.active {
+    color: #0099FF;
+    border-bottom-color: #0099FF;
+}
+
+/* Tab Content */
+.tab-content {
+    display: none;
+    padding: 20px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Help Banner */
+.help-banner {
+    background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+    padding: 20px;
+    border-radius: 15px;
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.banner-icon {
+    font-size: 48px;
+}
+
+.banner-text h3 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.banner-text p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.4;
+}
+
+/* Section Header */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-header h2 {
+    font-size: 18px;
+    color: #333;
+}
+
+.badge {
+    background: #E0F2FE;
+    color: #0099FF;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Request List */
+.request-list {
+    margin-bottom: 20px;
+}
+
+.request-card {
+    background: white;
+    border: 2px solid #F0F0F0;
+    border-radius: 15px;
+    padding: 15px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.request-card:hover {
+    border-color: #00D4FF;
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.2);
+}
+
+.request-card.urgent {
+    border-color: #FCA5A5;
+    background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%);
+}
+
+.request-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    background: #E0F2FE;
+    color: #0099FF;
+}
+
+.request-badge.urgent-badge {
+    background: #FEE2E2;
+    color: #DC2626;
+}
+
+.request-info h3 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.request-medicine {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.request-meta {
+    display: flex;
+    gap: 15px;
+    font-size: 12px;
+    color: #999;
+}
+
+.help-btn {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #00D4FF 0%, #0099FF 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all 0.3s;
+}
+
+.help-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4);
+}
+
+/* Create Request Button */
+.create-request-btn {
+    width: 100%;
+    padding: 16px;
+    background: white;
+    color: #0099FF;
+    border: 2px dashed #00D4FF;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.create-request-btn:hover {
+    background: #F0F9FF;
+    border-style: solid;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.empty-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    font-size: 20px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Volunteer Info */
+.volunteer-info {
+    padding-bottom: 20px;
+}
+
+.info-card {
+    background: white;
+    border: 2px solid #F0F0F0;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.info-icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.info-card h3 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.info-card p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+}
+
+.info-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.info-card li {
+    padding: 8px 0;
+    font-size: 14px;
+    color: #666;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.stat-box {
+    background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%);
+    padding: 20px 10px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 24px;
+    font-weight: bold;
+    color: #0099FF;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: #666;
+}
+
+/* Register Button */
+.register-volunteer-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, #FDE68A 0%, #FCD34D 100%);
+    color: #92400E;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(252, 211, 77, 0.4);
+}
+
+.register-volunteer-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(252, 211, 77, 0.5);
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    max-width: 440px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #F5F5F5;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.modal-close:hover {
+    background: #E0E0E0;
+    transform: rotate(90deg);
+}
+
+.modal-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.patient-avatar {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.volunteer-badge {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #FDE68A 0%, #FCD34D 100%);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.modal-header h2 {
+    font-size: 22px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.modal-header p {
+    font-size: 14px;
+    color: #666;
+}
+
+.modal-body {
+    margin-bottom: 20px;
+}
+
+.detail-section {
+    margin-bottom: 20px;
+}
+
+.detail-section h3 {
+    font-size: 14px;
+    color: #999;
+    margin-bottom: 8px;
+}
+
+.detail-section p {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.prescription-badge {
+    display: inline-block;
+    background: #D1FAE5;
+    color: #059669;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.map-btn, .call-btn {
+    padding: 10px 16px;
+    background: #F0F9FF;
+    color: #0099FF;
+    border: 2px solid #00D4FF;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.map-btn:hover, .call-btn:hover {
+    background: #00D4FF;
+    color: white;
+}
+
+.urgency-info {
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.urgency-info.urgent {
+    background: #FEE2E2;
+    color: #DC2626;
+}
+
+.urgency-info.medium {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.urgency-info.normal {
+    background: #D1FAE5;
+    color: #059669;
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 6px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #E0E0E0;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-input:focus {
+    border-color: #00D4FF;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.checkbox-group input {
+    width: 18px;
+    height: 18px;
+}
+
+.checkbox-group label {
+    font-size: 13px;
+    color: #666;
+}
+
+/* Modal Footer */
+.modal-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-primary {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #00D4FF 0%, #0099FF 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4);
+}
+
+.btn-secondary {
+    width: 100%;
+    padding: 15px;
+    background: white;
+    color: #0099FF;
+    border: 2px solid #00D4FF;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+    background: #F0F9FF;
+}
